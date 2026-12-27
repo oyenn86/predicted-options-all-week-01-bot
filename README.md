@@ -10,13 +10,15 @@ Entry for the make.fun bounty
 MPPM at gamma=10 punishes variance hard and a liquidation scores the
 -100 floor, so this bot only ever buys premium:
 
-- One small SPY straddle near the money, expiry on/after 15 Jan 2027,
-  US-listed so the window stays on the NYSE trading-day grid.
-- Premium budget 1.5% of equity per leg, 6% total premium at risk;
-  max loss is the premium paid — no naked shorts, no assignment.
-- Only contracts with spread at most 5% of mid (wider spreads are
-  refused or surcharged by the venue).
-- Exits: take profit at +60% of premium, stop loss at -40%.
+- One SPY straddle near the money, one contract per leg, expiry
+  15 Jan 2027, US-listed (Alpaca OPRA) so the window stays on the
+  NYSE trading-day grid. predicted.gg returns no quotes, so spot
+  comes from Yahoo Finance and the OCC symbols are built locally
+  and verified against the venue before ordering.
+- Max loss is the premium paid — no naked shorts, no assignment.
+- Exits: take profit at +60% of premium, stop loss at -40% (venue
+  position marks), or rotation after two ticks, which also keeps
+  the tagged-fill count above the race gate.
 - Execution: one run-once tick per NYSE session check (`bot.py`,
   externally scheduled). Every race order is tagged
   `mf1.<commit8>.<n>` with a persisted counter; the exact order body

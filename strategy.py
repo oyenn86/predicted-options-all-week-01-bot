@@ -78,3 +78,13 @@ def exit_action(entry_premium, mark):
     if change <= STOP_LOSS:
         return "stop_loss"
     return None
+
+
+def occ_symbol(expiry_yymmdd, kind, strike):
+    """OCC symbol for a US-listed option, e.g. SPY270115C00740000."""
+    return f"{UNDERLYING}{expiry_yymmdd}{kind}{int(round(strike * 1000)):08d}"
+
+
+def atm_strike(spot):
+    """Nearest listed SPY strike (5-point grid at this price level)."""
+    return round(spot / 5.0) * 5.0
